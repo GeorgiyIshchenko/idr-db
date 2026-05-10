@@ -8,7 +8,7 @@ import Database.Engine
 
 public export
 interface Show st => Evaluator st where
-  evaluate : st -> List String -> (Either String st)
+  evaluate : st -> List String -> (Either String (EvalResult st))
   evaluate _ _ = Left "Default evaluator called!"
 
 public export
@@ -29,14 +29,16 @@ Loop st =
     input <- Read
     let res = evaluate st input
     case res of
-      Left error => 
-        do
-          putStrLn ("Error: " ++ error)
-          Loop st
-      Right right =>
-        do
-          Write (show right)
-          Loop right
+      Left error => do
+        putStrLn ("Error: " ++ error)
+        Loop st
+
+      Right Stop =>
+        putStrLn "Выход."
+
+      Right (Continue newSt) => do
+        Write (show newSt)
+        Loop newSt
 
 Evaluator AppState where
   evaluate st commands = runInput st commands

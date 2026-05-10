@@ -213,47 +213,63 @@ setDbAndOutput : Database -> String -> AppM ()
 setDbAndOutput newDb text =
   modify (\st => { db := newDb, output := text } st)
 
-execute : Command -> AppM ()
-execute Help =
+execute : Command -> AppM ReplAction
+
+execute Quit = do
+  pure Finish
+
+execute Help = do
   setOutput usageText
+  pure KeepRunning
 
 execute Summary = do
   curDb <- gets db
   setOutput (summaryText curDb)
+  pure KeepRunning
 
 execute (CreateTable tableName schema) = do
   curDb <- gets db
   newDb <- liftEither (createTable curDb tableName schema)
   setDbAndOutput newDb ("Таблица " ++ tableName ++ " успешно создана.")
+  pure KeepRunning
 
 execute (InsertRow tableName values) = do
   curDb <- gets db
   newDb <- liftEither (insertRow curDb tableName values)
   setDbAndOutput newDb ("Запись добавлена в таблицу " ++ tableName ++ ".")
+  pure KeepRunning
 
 execute (ReadLast tableName) = do
   curDb <- gets db
   row <- liftEither (readLastRow curDb tableName)
   setOutput (pretty row)
+  pure KeepRunning
 
 execute (ReadAll tableName) = do
   curDb <- gets db
   rows <- liftEither (readAllRows curDb tableName)
   setOutput (renderRows rows)
+  pure KeepRunning
 
 execute (FindByPk tableName keyValue) = do
   curDb <- gets db
   row <- liftEither (findByPrimaryKey curDb tableName keyValue)
   setOutput (pretty row)
+  pure KeepRunning
 
-runInputM : List String -> AppM ()
+runInputM : List String -> AppM ReplAction
 runInputM tokens = do
   cmd <- liftEither (parseCommand tokens)
   execute cmd
 
 public export
-runInput : AppState -> List String -> Either String AppState
+runInput : AppState -> List String -> Either String (EvalResult AppState)
 runInput st tokens =
   case runStateT st (runInputM tokens) of
     Left err => Left err
-    Right (newSt, _) => Right newSt
+
+    Right (newSt, KeepRunning) =>
+      Right (Continue newSt)
+
+    Right (newSt, Finish) =>
+      Right Stop

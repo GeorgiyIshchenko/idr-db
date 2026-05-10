@@ -13,6 +13,7 @@
 - `last <table>`
 - `all <table>`
 - `find <table>`
+- `quit`
 
 ### Сборка
 
@@ -36,5 +37,6 @@ last users
 all users
 find users 495
 summary
+quit
 
 ```

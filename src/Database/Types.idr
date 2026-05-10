@@ -141,6 +141,12 @@ Show AppState where
   show st = st.output
 
 public export
+data EvalResult st = Continue st | Stop
+
+public export
+data ReplAction = KeepRunning | Finish
+
+public export
 emptyDatabase : Database
 emptyDatabase = MkDatabase []
 

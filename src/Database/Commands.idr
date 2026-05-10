@@ -3,7 +3,15 @@ module Database.Commands
 import Database.Types
 
 public export
-data Command = Help | Summary | CreateTable String (List ColumnDef) | InsertRow String (List String) | ReadLast String | ReadAll String | FindByPk String String
+data Command 
+  = Help 
+  | Summary 
+  | Quit
+  | CreateTable String (List ColumnDef) 
+  | InsertRow String (List String) 
+  | ReadLast String 
+  | ReadAll String 
+  | FindByPk String String
 
 public export
 usageText : String
@@ -11,6 +19,7 @@ usageText = joinLines
   [ "Команды:"
   , "  help - справка."
   , "  summary - саммари по БД."
+  , "  quit - выйти из REPL."
   , ""
   , "  create-table <table> <col1> <TYPE> <pk|-> <col2> <TYPE> <pk|-> ..."
   , "      Создать таблицу."
@@ -55,6 +64,7 @@ parseCommand : List String -> Either String Command
 parseCommand [] = Left "Пустая команда. Наберите help."
 parseCommand ["help"] = Right Help
 parseCommand ["summary"] = Right Summary
+parseCommand ["quit"] = Right Quit
 parseCommand ["last", tableName] = Right (ReadLast tableName)
 parseCommand ["all", tableName] = Right (ReadAll tableName)
 parseCommand ["find", tableName, keyValue] = Right (FindByPk tableName keyValue)
