@@ -16,7 +16,7 @@ authors = "Georgiy Ishchenko"
 -- depends =
 
 -- modules to install
-modules = ZRepl, Core, Database.Types, Database.Commands, Database.Engine
+modules = Core, Database.Types, Database.Commands, Database.Engine
 
 -- main file (i.e. file to load at REPL)
 main = Core

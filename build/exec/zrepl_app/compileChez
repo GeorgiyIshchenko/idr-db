@@ -1,1 +1,0 @@
-(parameterize ([optimize-level 3] [compile-file-message #f]) (compile-program "/Users/developer/hse/func-prog/zRepl/build/exec/zrepl_app/zrepl.ss"))
