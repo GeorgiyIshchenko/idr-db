@@ -19,11 +19,11 @@ Read =
     map words getLine
 
 public export
-Write : String -> IO()
+Write : String -> IO ()
 Write = putStrLn
 
 partial public export
-Loop : Evaluator st => st -> IO()
+Loop : Evaluator st => st -> IO ()
 Loop st =
   do
     input <- Read

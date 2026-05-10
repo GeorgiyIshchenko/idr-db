@@ -73,7 +73,7 @@ Named ColumnDef where
 
 Pretty ColumnDef where
   pretty col =
-    colName col ++ " : " ++ pretty (colType col) ++
+    col.colName ++ " : " ++ pretty (colType col) ++
       (if isPrimary col then " [primary_key]" else "")
 
 Show ColumnDef where
@@ -110,7 +110,7 @@ Named Table where
 public export
 Pretty Table where
   pretty table =
-    "table " ++ tableName table ++ " (" ++ joinWith ", " (map pretty (schema table)) ++ ")"
+    "table " ++ tableName table ++ " (" ++ joinWith ", " (map pretty (table.schema)) ++ ")"
 
 public export
 Show Table where
@@ -138,7 +138,7 @@ record AppState where
 
 public export
 Show AppState where
-  show st = output st
+  show st = st.output
 
 public export
 emptyDatabase : Database
