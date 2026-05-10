@@ -1,0 +1,9 @@
+help
+create-table users id INT pk name STRING - surname STRING - city STRING -
+insert users 495 Alexey Idr Moscow
+insert users 812 Denis is2 SPB
+last users
+all users
+find users 495
+summary
+quit
