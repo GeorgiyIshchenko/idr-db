@@ -27,9 +27,12 @@ Loop : Evaluator st => st -> IO ()
 Loop st =
   do
     input <- Read
-    let st = evaluate st input
-    case st of
-      Left error => putStrLn ("Error: " ++ error)
+    let res = evaluate st input
+    case res of
+      Left error => 
+        do
+          putStrLn ("Error: " ++ error)
+          Loop st
       Right right =>
         do
           Write (show right)
